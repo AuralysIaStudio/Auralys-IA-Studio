@@ -1,1305 +1,1216 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Auralys IA Studio : création de contenus digitaux élégants et personnalisés pour les entreprises.">
-  <meta name="theme-color" content="#f2dadd">
-  <title>Auralys IA Studio | Donnez vie à vos idées</title>
-
-  <style>
-    :root {
-      --rose: #f2dadd;
-      --rose-light: #f8e9e8;
-      --rose-deep: #e9c7cb;
-      --cream: #fff4ed;
-      --champagne: #dfb49f;
-      --champagne-light: #f3d9c9;
-      --plum: #542b40;
-      --plum-soft: #765568;
-      --white: #fffaf7;
-      --line: rgba(84, 43, 64, .16);
-      --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "Trebuchet MS", Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      color: var(--plum);
-      background: var(--rose);
-      font-family: var(--sans);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select, textarea {
-      font: inherit;
-    }
-
-    .wrap {
-      width: min(1160px, calc(100% - 44px));
-      margin: auto;
-    }
-
-    .section {
-      position: relative;
-      padding: 100px 0;
-      isolation: isolate;
-    }
-
-    .section::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 15% 25%, rgba(255,250,247,.48), transparent 43%),
-        radial-gradient(ellipse at 85% 80%, rgba(223,180,159,.18), transparent 45%);
-    }
-
-    h1, h2, h3 {
-      color: var(--plum);
-      font-family: var(--serif);
-      font-weight: 400;
-      line-height: 1.15;
-    }
-
-    h1 {
-      font-size: clamp(48px, 6vw, 76px);
-      letter-spacing: -1.5px;
-    }
-
-    h2 {
-      margin-bottom: 20px;
-      font-size: clamp(36px, 4.5vw, 54px);
-    }
-
-    h3 {
-      font-size: 27px;
-    }
-
-    p {
-      color: var(--plum-soft);
-    }
-
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 18px;
-      color: var(--plum-soft);
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    .section-heading {
-      max-width: 720px;
-      margin: 0 auto 52px;
-      text-align: center;
-    }
-
-    .section-heading p {
-      max-width: 620px;
-      margin: auto;
-      font-size: 15px;
-    }
-
-    /* FILAMENTS LUMINEUX : UN MÊME MOTIF SUR TOUT LE SITE */
-
-    .filaments {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .filaments::before,
-    .filaments::after {
-      content: "";
-      position: absolute;
-      width: 115%;
-      height: 240px;
-      left: -8%;
-      border: 1px solid rgba(255,250,245,.67);
-      border-radius: 50%;
-      transform: rotate(-13deg);
-      box-shadow: 0 0 14px rgba(255,250,245,.2);
-    }
-
-    .filaments::before {
-      top: 24%;
-    }
-
-    .filaments::after {
-      top: 35%;
-      left: 12%;
-      transform: rotate(-20deg);
-      opacity: .65;
-    }
-
-    .glow {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #fffaf1;
-      box-shadow: 0 0 10px 4px rgba(255,250,241,.9),
-                  0 0 30px 12px rgba(223,180,159,.4);
-    }
-
-    .glow.one { top: 25%; left: 19%; }
-    .glow.two { top: 38%; right: 16%; }
-    .glow.three { bottom: 18%; left: 62%; }
-
-    /* BOUTONS */
-
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 14px 27px;
-      border: 1px solid var(--plum);
-      border-radius: 40px;
-      background: var(--plum);
-      color: var(--white);
-      font-size: 12px;
-      letter-spacing: .5px;
-      cursor: pointer;
-      transition: .25s ease;
-    }
-
-    .button:hover {
-      background: transparent;
-      color: var(--plum);
-      transform: translateY(-2px);
-    }
-
-    .button-outline {
-      background: transparent;
-      color: var(--plum);
-    }
-
-    .button-outline:hover {
-      background: var(--plum);
-      color: var(--white);
-    }
-
-    /* NAVIGATION */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(242,218,221,.94);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-    }
-
-    .nav {
-      min-height: 78px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .wordmark {
-      color: var(--plum);
-      font-family: var(--serif);
-      font-size: 23px;
-      letter-spacing: 4px;
-      line-height: 1.1;
-      text-align: center;
-    }
-
-    .wordmark small {
-      display: block;
-      margin-top: 4px;
-      font-family: var(--sans);
-      font-size: 8px;
-      letter-spacing: 5px;
-    }
-
-    nav ul {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-      list-style: none;
-    }
-
-    nav a {
-      color: var(--plum-soft);
-      font-size: 12px;
-      transition: color .2s;
-    }
-
-    nav a:hover {
-      color: var(--plum);
-    }
-
-    nav .nav-button {
-      padding: 9px 18px;
-      border: 1px solid var(--plum);
-      border-radius: 30px;
-      color: var(--plum);
-    }
-
-    /* ACCUEIL : LE FOND DU LOGO EST LA RÉFÉRENCE */
-
-    .hero {
-      position: relative;
-      min-height: 700px;
-      display: flex;
-      align-items: center;
-      padding: 65px 0 80px;
-      overflow: hidden;
-      background-color: var(--rose);
-      background-image:
-        radial-gradient(ellipse at 50% 45%, rgba(255,244,237,.5), transparent 58%),
-        linear-gradient(115deg, rgba(248,233,232,.18), transparent 55%);
-    }
-
-    .hero-layout {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      align-items: center;
-      gap: 45px;
-    }
-
-    .hero-copy {
-      max-width: 500px;
-    }
-
-    .hero-copy p {
-      max-width: 450px;
-      margin: 24px 0 30px;
-      font-size: 16px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .logo-stage {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-width: 0;
-      background: transparent;
-    }
-
-    .logo-stage::before {
-      content: "";
-      position: absolute;
-      width: 90%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,244,237,.38), transparent 68%);
-      filter: blur(20px);
-    }
-
-    .hero-logo {
-      position: relative;
-      display: block;
-      width: min(100%, 480px);
-      height: auto;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    /* PRÉSENTATION */
-
-    .about {
-      background: rgba(248,233,232,.35);
-    }
-
-    .about-layout {
-      display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      align-items: center;
-      gap: 75px;
-    }
-
-    .about-art {
-      position: relative;
-      min-height: 390px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(255,250,247,.75), transparent 58%);
-    }
-
-    .about-art::before,
-    .about-art::after {
-      content: "";
-      position: absolute;
-      width: 120%;
-      height: 60%;
-      border: 1px solid rgba(255,250,247,.85);
-      border-radius: 50%;
-      transform: rotate(-28deg);
-    }
-
-    .about-art::after {
-      width: 105%;
-      height: 78%;
-      transform: rotate(22deg);
-      border-color: rgba(223,180,159,.65);
-    }
-
-    .about-art span {
-      position: relative;
-      z-index: 1;
-      color: var(--plum);
-      font-family: var(--serif);
-      font-size: 170px;
-      font-style: italic;
-      text-shadow: 0 0 30px rgba(223,180,159,.5);
-    }
-
-    .about-copy p {
-      margin-bottom: 17px;
-      font-size: 15px;
-    }
-
-    .about-copy .button {
-      margin-top: 12px;
-    }
-
-    /* PRESTATIONS */
-
-    .services {
-      background: rgba(255,244,237,.25);
-    }
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .service-card {
-      padding: 35px 28px;
-      border: 1px solid rgba(84,43,64,.13);
-      border-radius: 18px;
-      background: rgba(255,250,247,.48);
-      transition: transform .25s, background .25s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      background: rgba(255,250,247,.75);
-    }
-
-    .symbol {
-      margin-bottom: 18px;
-      color: var(--champagne);
-      font-family: var(--serif);
-      font-size: 38px;
-    }
-
-    .service-card h3 {
-      margin-bottom: 12px;
-    }
-
-    .service-card p {
-      font-size: 14px;
-    }
-
-    /* FORMULES */
-
-    .pricing {
-      background: rgba(248,233,232,.42);
-    }
-
-    .offers {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      align-items: stretch;
-      gap: 22px;
-    }
-
-    .price-card {
-      display: flex;
-      flex-direction: column;
-      padding: 34px 28px;
-      border: 1px solid rgba(84,43,64,.15);
-      border-radius: 18px;
-      background: rgba(255,250,247,.7);
-      transition: transform .25s;
-    }
-
-    .price-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .price-card.featured {
-      border-color: rgba(84,43,64,.4);
-      background: rgba(255,244,237,.88);
-    }
-
-    .ribbon {
-      margin-bottom: 16px;
-      color: var(--plum-soft);
-      font-size: 9px;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-    }
-
-    .price-card h3 {
-      margin-bottom: 12px;
-      font-size: 31px;
-    }
-
-    .price {
-      margin-bottom: 22px;
-      color: var(--plum);
-      font-family: var(--serif);
-      font-size: 35px;
-    }
-
-    .price small {
-      color: var(--plum-soft);
-      font-family: var(--sans);
-      font-size: 12px;
-    }
-
-    .price-card ul {
-      flex: 1;
-      margin: 0 0 28px;
-      padding-left: 18px;
-      color: var(--plum-soft);
-      font-size: 13px;
-    }
-
-    .price-card li {
-      margin-bottom: 10px;
-    }
-
-    .price-card .button {
-      width: 100%;
-    }
-
-    /* OFFRE DE LANCEMENT */
-
-    .launch {
-      position: relative;
-      padding: 90px 0;
-      overflow: hidden;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at 50% 50%, rgba(255,244,237,.17), transparent 58%),
-        linear-gradient(120deg, #674253, #542b40 55%, #704b5d);
-    }
-
-    .launch .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-    }
-
-    .launch .eyebrow {
-      color: var(--champagne-light);
-    }
-
-    .launch h2 {
-      color: var(--white);
-    }
-
-    .launch p {
-      color: rgba(255,250,247,.87);
-    }
-
-    .launch-price {
-      margin: 22px 0;
-      color: var(--white);
-      font-family: var(--serif);
-      font-size: clamp(58px, 8vw, 82px);
-    }
-
-    .launch-details {
-      margin-bottom: 27px;
-      font-size: 14px;
-    }
-
-    .launch .button {
-      border-color: var(--cream);
-      background: var(--cream);
-      color: var(--plum);
-    }
-
-    .launch .button:hover {
-      background: transparent;
-      color: var(--white);
-    }
-
-    .limited {
-      margin-top: 23px;
-      color: var(--champagne-light) !important;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    /* PORTFOLIO */
-
-    .portfolio {
-      background: rgba(255,244,237,.25);
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 17px;
-    }
-
-    .portfolio-tile {
-      min-height: 185px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 13px;
-      padding: 20px;
-      border: 1px solid rgba(84,43,64,.13);
-      border-radius: 16px;
-      background: rgba(255,250,247,.48);
-      transition: .25s;
-      text-align: center;
-    }
-
-    .portfolio-tile:hover {
-      transform: translateY(-4px);
-      background: rgba(255,250,247,.82);
-    }
-
-    .portfolio-tile .symbol {
-      margin: 0;
-      font-size: 42px;
-    }
-
-    .portfolio-tile span:last-child {
-      font-family: var(--serif);
-      font-size: 20px;
-    }
-
-    /* MÉTHODE */
-
-    .method {
-      background: rgba(248,233,232,.4);
-    }
-
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 34px;
-    }
-
-    .process-item {
-      padding: 25px 8px;
-      border-top: 1px solid rgba(84,43,64,.24);
-    }
-
-    .process-number {
-      margin-bottom: 17px;
-      color: var(--champagne);
-      font-family: var(--serif);
-      font-size: 42px;
-    }
-
-    .process-item h3 {
-      margin-bottom: 12px;
-      font-size: 24px;
-    }
-
-    .process-item p {
-      font-size: 14px;
-    }
-
-    /* CONTACT */
-
-    .contact {
-      background:
-        radial-gradient(ellipse at 50% 30%, rgba(255,250,247,.58), transparent 60%),
-        var(--rose);
-    }
-
-    .contact-intro {
-      max-width: 650px;
-      margin: auto;
-      text-align: center;
-    }
-
-    .request-form {
-      max-width: 850px;
-      margin: 38px auto 0;
-      padding: 38px;
-      border: 1px solid rgba(84,43,64,.14);
-      border-radius: 18px;
-      background: rgba(255,250,247,.68);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    .field label {
-      color: var(--plum);
-      font-size: 12px;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 13px 14px;
-      border: 1px solid rgba(84,43,64,.2);
-      border-radius: 8px;
-      outline: none;
-      background: rgba(255,250,247,.9);
-      color: var(--plum);
-      font-size: 13px;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--plum-soft);
-      box-shadow: 0 0 0 3px rgba(84,43,64,.07);
-    }
-
-    .field textarea {
-      min-height: 135px;
-      resize: vertical;
-    }
-
-    .form-note {
-      margin: 22px 0;
-      font-size: 11px;
-    }
-
-    .form-status {
-      margin-top: 14px;
-      font-size: 13px;
-    }
-
-    /* PIED DE PAGE */
-
-    footer {
-      padding: 42px 0;
-      background: var(--plum);
-      color: var(--cream);
-      text-align: center;
-    }
-
-    .footer-brand {
-      color: var(--cream);
-      font-family: var(--serif);
-      font-size: 25px;
-      letter-spacing: 4px;
-    }
-
-    .footer-subtitle {
-      margin: 3px 0 20px;
-      color: var(--champagne-light);
-      font-size: 9px;
-      letter-spacing: 5px;
-    }
-
-    footer p {
-      color: rgba(255,250,247,.76);
-      font-size: 11px;
-      line-height: 2;
-    }
-
-    footer a:hover {
-      color: var(--white);
-    }
-
-    /* ADAPTATION MOBILE */
-
-    @media (max-width: 900px) {
-      .hero-layout {
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-      }
-
-      .offers, .service-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .portfolio-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      nav ul {
-        gap: 14px;
-      }
-    }
-
-    @media (max-width: 650px) {
-      .wrap {
-        width: calc(100% - 34px);
-      }
-
-      .section {
-        padding: 72px 0;
-      }
-
-      .nav {
-        padding: 12px 0;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      nav ul {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 10px 17px;
-      }
-
-      nav a {
-        font-size: 11px;
-      }
-
-      .hero {
-        min-height: auto;
-        padding: 65px 0;
-      }
-
-      .hero-layout {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 30px;
-      }
-
-      .hero-copy {
-        margin: auto;
-      }
-
-      .hero-copy p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .hero-logo {
-        width: min(100%, 350px);
-      }
-
-      .about-layout {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .about-art {
-        min-height: 270px;
-      }
-
-      .about-art span {
-        font-size: 125px;
-      }
-
-      .offers, .service-grid, .process-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .portfolio-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .request-form {
-        padding: 24px 18px;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .field.full {
-        grid-column: auto;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Auralys IA Studio — Donnez vie à vos idées</title>
+
+<meta name="description" content="Auralys IA Studio accompagne les entreprises dans la création de contenus visuels et digitaux.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --rose: #f3dfe0;
+  --rose-light: #fff5f1;
+  --rose-deep: #e8c8ce;
+  --plum: #75445e;
+  --plum-dark: #4c293d;
+  --mauve: #bd8b9d;
+  --champagne: #e8cfad;
+  --text: #54394a;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--sans);
+  background: var(--rose);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* FILAMENTS LUMINEUX */
+
+.light-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .75;
+  z-index: -1;
+}
+
+.light-lines path {
+  fill: none;
+  stroke: #fff8ef;
+  stroke-width: 1.2;
+}
+
+/* NAVIGATION */
+
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 90px;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--plum-dark);
+}
+
+.brand-name {
+  font-family: var(--serif);
+  font-size: 27px;
+  letter-spacing: .17em;
+}
+
+.brand-sub {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: .42em;
+  padding-left: .42em;
+}
+
+.brand-sub::before,
+.brand-sub::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--champagne);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-family: var(--serif);
+  font-size: 13px;
+}
+
+nav a:not(.nav-button):hover {
+  color: var(--mauve);
+}
+
+.nav-button,
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 25px;
+  border-radius: 40px;
+  color: white;
+  background: linear-gradient(110deg, #95647a, var(--plum));
+  box-shadow: 0 8px 22px #75445e20;
+  font-size: 13px;
+  transition: .25s ease;
+  border: 1px solid #ffffff55;
+}
+
+.nav-button:hover,
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px #75445e35;
+}
+
+/* ACCUEIL */
+
+.hero {
+  min-height: 690px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  padding: 125px 8% 70px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at 76% 48%, #fff5ef 0%, transparent 43%),
+    radial-gradient(ellipse at 8% 15%, #e9cbd0 0%, transparent 38%),
+    linear-gradient(120deg, #f0d9dc, #f8e8e6 52%, #efd5d9);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  right: 5%;
+  top: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8f2a8, transparent 70%);
+  z-index: -1;
+}
+
+.hero-content {
+  width: 55%;
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .32em;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--plum);
+}
+
+.hero h1 {
+  margin: 20px 0;
+  font: 400 clamp(42px, 5.2vw, 65px)/1.12 var(--serif);
+  color: var(--plum-dark);
+}
+
+.hero h1 span {
+  color: var(--plum);
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.hero-logo-area {
+  width: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-logo {
+  display: block;
+  width: min(100%, 390px);
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 15px 22px #75445e12);
+}
+
+.hero-decoration {
+  position: absolute;
+  color: var(--champagne);
+  font-size: 22px;
+  opacity: .9;
+}
+
+.hero-decoration.one {
+  top: 22%;
+  left: 47%;
+}
+
+.hero-decoration.two {
+  bottom: 18%;
+  right: 7%;
+}
+
+/* SECTIONS */
+
+.section {
+  position: relative;
+  isolation: isolate;
+  padding: 85px 7%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #fff8f3 0%, transparent 65%),
+    linear-gradient(125deg, #f4dfe0, #fff0ed 52%, #f1d9dd);
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .55;
+  background:
+    radial-gradient(ellipse at 5% 70%, #d6aab8 0%, transparent 35%),
+    radial-gradient(ellipse at 95% 20%, #e7c7cc 0%, transparent 32%);
+}
+
+.section-inner {
+  width: min(1120px, 100%);
+  margin: auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.section-heading .eyebrow::before,
+.section-heading .eyebrow::after {
+  content: "";
+  width: 65px;
+  height: 1px;
+  background: var(--champagne);
+}
+
+.section-heading h2 {
+  margin: 13px 0;
+  font: 400 clamp(32px, 4vw, 45px)/1.2 var(--serif);
+  color: var(--plum-dark);
+}
+
+.section-heading p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* STUDIO */
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.studio-copy h2 {
+  font: 400 clamp(34px, 4vw, 45px)/1.2 var(--serif);
+  color: var(--plum-dark);
+  margin: 14px 0 22px;
+}
+
+.studio-copy p {
+  font-size: 14px;
+  line-height: 2;
+}
+
+.studio-note {
+  margin-top: 24px;
+  padding-left: 20px;
+  border-left: 1px solid var(--champagne);
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--plum);
+}
+
+.studio-visual {
+  min-height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.studio-visual::before,
+.studio-visual::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #e6c9b0;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.studio-visual::before {
+  width: 85%;
+  height: 210px;
+}
+
+.studio-visual::after {
+  width: 70%;
+  height: 165px;
+  transform: rotate(25deg);
+}
+
+.studio-visual p {
+  position: relative;
+  z-index: 1;
+  font: 400 26px/1.5 var(--serif);
+  color: var(--plum);
+  text-align: center;
+}
+
+/* OFFRES */
+
+.offers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  align-items: stretch;
+}
+
+.offer-card {
+  position: relative;
+  padding: 34px 25px 28px;
+  text-align: center;
+  border: 1px solid #c99aaa88;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fffaf6d9, #f7e5e4b8);
+  box-shadow: 0 12px 30px #75445e0c;
+  transition: .25s ease;
+}
+
+.offer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #75445e1c;
+}
+
+.offer-card.featured {
+  background: linear-gradient(145deg, #fff8f2, #edcfd6);
+  border-color: var(--plum);
+}
+
+.offer-label {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--plum);
+  text-transform: uppercase;
+}
+
+.offer-card h3 {
+  font: 400 25px var(--serif);
+  color: var(--plum-dark);
+  margin: 5px 0 8px;
+}
+
+.price {
+  font: 400 31px var(--serif);
+  color: var(--plum);
+  margin: 8px 0 20px;
+}
+
+.price small {
+  font: 12px var(--sans);
+}
+
+.offer-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 2.2;
+}
+
+.offer-card li::before {
+  content: "✧";
+  color: var(--plum);
+  margin-right: 10px;
+}
+
+.offer-card .button {
+  font-size: 12px;
+  padding: 11px 20px;
+}
+
+/* LANCEMENT */
+
+.launch {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 65px 7%;
+  text-align: center;
+  color: #fff8f5;
+  background: linear-gradient(115deg, #654057, #93657a 52%, #70445d);
+}
+
+.launch::before,
+.launch::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 250px;
+  border: 1px solid #f6e6d388;
+  border-radius: 50%;
+  transform: rotate(-22deg);
+  z-index: -1;
+}
+
+.launch::before {
+  left: -180px;
+  top: -90px;
+}
+
+.launch::after {
+  right: -160px;
+  bottom: -110px;
+  transform: rotate(25deg);
+}
+
+.launch .eyebrow {
+  color: var(--champagne);
+}
+
+.launch h2 {
+  font: 400 clamp(32px, 4vw, 45px) var(--serif);
+  margin: 15px 0;
+}
+
+.launch p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.launch strong {
+  color: #f5dfc1;
+  font-size: 18px;
+}
+
+.launch .button {
+  color: var(--plum-dark);
+  background: linear-gradient(110deg, #f7e8dd, #e9cfb0);
+}
+
+/* PORTFOLIO */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.portfolio-tile {
+  min-height: 175px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  text-align: center;
+  border: 1px solid #c99aaa88;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff9f5bd, #e9cbd0a3);
+  transition: .25s ease;
+}
+
+.portfolio-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #75445e18;
+}
+
+.portfolio-tile span:first-child {
+  color: var(--plum);
+  font: 28px var(--serif);
+}
+
+.portfolio-tile span:nth-child(2) {
+  font: 17px var(--serif);
+}
+
+/* MÉTHODE */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  text-align: center;
+}
+
+.step-number {
+  width: 43px;
+  height: 43px;
+  margin: 0 auto 17px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--champagne);
+  border-radius: 50%;
+  color: var(--plum);
+  font: 20px var(--serif);
+}
+
+.step h3 {
+  font: 400 21px var(--serif);
+  color: var(--plum-dark);
+}
+
+.step p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+  position: relative;
+  isolation: isolate;
+  padding: 80px 7%;
+  background:
+    radial-gradient(ellipse at 50% 50%, #fff8f2 0%, transparent 65%),
+    linear-gradient(120deg, #f0d7db, #f9e9e6);
+}
+
+.contact-inner {
+  width: min(720px, 100%);
+  margin: auto;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+  padding: 30px;
+  border: 1px solid #c99aaa88;
+  border-radius: 14px;
+  background: #fff8f2a8;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 11px;
+  color: var(--plum);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #d7b5bf;
+  border-radius: 7px;
+  color: var(--text);
+  background: #fffaf7;
+  outline: none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--plum);
+}
+
+.form-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.contact-form button {
+  cursor: pointer;
+  justify-self: center;
+  grid-column: 1 / -1;
+}
+
+.form-note {
+  grid-column: 1 / -1;
+  font-size: 10px;
+  line-height: 1.6;
+  opacity: .75;
+  text-align: center;
+}
+
+/* PIED DE PAGE */
+
+footer {
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: var(--plum-dark);
+  background: #f1dadd;
+  border-top: 1px solid #ffffffa8;
+  font-size: 11px;
+}
+
+.footer-brand {
+  font: 18px var(--serif);
+  letter-spacing: .12em;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .site-header {
+    padding: 18px 4%;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  .hero {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .offers {
+    gap: 14px;
+  }
+
+  .offer-card {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    position: relative;
+    flex-direction: column;
+    gap: 17px;
+    background: #f3dfe0;
+  }
+
+  nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px 18px;
+    font-size: 12px;
+  }
+
+  .nav-button {
+    padding: 9px 15px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 55px 23px 65px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content,
+  .hero-logo-area {
+    width: 100%;
+  }
+
+  .hero-content {
+    order: 1;
+  }
+
+  .hero-logo-area {
+    order: 0;
+    margin-bottom: 25px;
+  }
+
+  .hero-logo {
+    width: min(75%, 280px);
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-decoration.one {
+    display: none;
+  }
+
+  .studio-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .studio-visual {
+    min-height: 220px;
+  }
+
+  .offers {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 430px;
+    margin: auto;
+  }
+
+  .offer-card {
+    padding: 30px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contact-form {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .form-field.full {
+    grid-column: auto;
+  }
+
+  .contact-form button,
+  .form-note {
+    grid-column: auto;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 390px) {
+  .portfolio-grid {
+    gap: 10px;
+  }
+
+  .portfolio-tile {
+    min-height: 140px;
+    padding: 13px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="wrap nav">
-      <a class="wordmark" href="#accueil">
-        AURALYS
-        <small>IA STUDIO</small>
-      </a>
+<header class="site-header">
+  <a class="brand" href="#accueil">
+    <span class="brand-name">AURALYS</span>
+    <span class="brand-sub">IA STUDIO</span>
+  </a>
 
-      <nav aria-label="Navigation principale">
-        <ul>
-          <li><a href="#studio">Le studio</a></li>
-          <li><a href="#prestations">Prestations</a></li>
-          <li><a href="#tarifs">Tarifs</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a class="nav-button" href="#demande">Votre projet</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <nav>
+    <a href="#studio">Le studio</a>
+    <a href="#offres">Nos offres</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#methode">Notre méthode</a>
+    <a href="#contact" class="nav-button">Parlons de votre projet</a>
+  </nav>
+</header>
 
-  <main>
+<main>
 
-    <section class="hero" id="accueil">
-      <div class="filaments">
-        <span class="glow one"></span>
-        <span class="glow two"></span>
-        <span class="glow three"></span>
-      </div>
+  <!-- ACCUEIL -->
 
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <span class="eyebrow">Création digitale · Intelligence artificielle</span>
-          <h1>Donnez vie à vos idées.</h1>
-          <p>
-            Nous imaginons des contenus digitaux élégants et personnalisés
-            pour révéler l'identité de votre entreprise et donner une
-            nouvelle dimension à votre communication.
-          </p>
-          <div class="hero-actions">
-            <a class="button" href="#prestations">Découvrir nos services</a>
-            <a class="button button-outline" href="#demande">Parlons de votre projet</a>
-          </div>
-        </div>
+  <section class="hero" id="accueil">
 
-        <div class="logo-stage">
-          <img
-            class="hero-logo"
-            src="Logo%20Auralys%20IA%20Studio%20png.png"
-            alt="Logo Auralys IA Studio"
-          >
-        </div>
-      </div>
-    </section>
+    <svg class="light-lines" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-100 180 C180 420 300 30 620 100 S1080 430 1540 170"/>
+      <path d="M-80 520 C220 300 400 700 750 480 S1180 270 1510 540"/>
+      <path d="M120 -50 C-20 200 350 330 600 270 S1100 100 1500 30"/>
+    </svg>
 
-    <section class="section about" id="studio">
-      <div class="filaments">
-        <span class="glow one"></span>
-        <span class="glow three"></span>
-      </div>
+    <div class="hero-content">
+      <span class="eyebrow">Création digitale & intelligence artificielle</span>
 
-      <div class="wrap about-layout">
-        <div class="about-art" aria-hidden="true">
-          <span>A</span>
-        </div>
+      <h1>
+        Donnez vie<br>
+        à vos <span>idées.</span>
+      </h1>
 
-        <div class="about-copy">
-          <span class="eyebrow">L'univers Auralys</span>
-          <h2>Une autre vision de la création digitale.</h2>
-          <p>
-            Auralys IA Studio accompagne les entreprises qui souhaitent
-            développer une communication visuelle soignée, cohérente
-            et reconnaissable.
-          </p>
-          <p>
-            Grâce à la créativité et aux possibilités de l'intelligence
-            artificielle, nous imaginons des contenus adaptés à votre
-            activité, à votre identité et à vos objectifs.
-          </p>
-          <p>
-            Chaque entreprise possède son propre univers.
-            Notre rôle est de le mettre en lumière.
-          </p>
-          <a class="button button-outline" href="#demande">Présentez-nous votre projet</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section services" id="prestations">
-      <div class="filaments">
-        <span class="glow two"></span>
-      </div>
-
-      <div class="wrap">
-        <div class="section-heading">
-          <span class="eyebrow">Nos prestations</span>
-          <h2>Votre image, notre inspiration.</h2>
-          <p>
-            Des créations pensées pour accompagner votre entreprise
-            et valoriser votre présence digitale.
-          </p>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card">
-            <div class="symbol">✧</div>
-            <h3>Réseaux sociaux</h3>
-            <p>
-              Des publications et visuels personnalisés pour construire
-              une présence harmonieuse et professionnelle.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="symbol">◇</div>
-            <h3>Identité visuelle</h3>
-            <p>
-              Des créations qui s'accordent à votre univers, vos couleurs
-              et l'image que vous souhaitez transmettre.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="symbol">✦</div>
-            <h3>Campagnes digitales</h3>
-            <p>
-              Des contenus adaptés à vos nouveautés, événements,
-              promotions et temps forts.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section pricing" id="tarifs">
-      <div class="filaments">
-        <span class="glow one"></span>
-        <span class="glow two"></span>
-      </div>
-
-      <div class="wrap">
-        <div class="section-heading">
-          <span class="eyebrow">Nos formules</span>
-          <h2>Des formules adaptées à vos besoins.</h2>
-          <p>
-            Des formules simples pour vous accompagner dans la création
-            de vos contenus et la mise en valeur de votre entreprise.
-          </p>
-        </div>
-
-        <div class="offers">
-          <article class="price-card">
-            <h3>Mini</h3>
-            <p class="price">149 CHF <small>/ mois</small></p>
-            <ul>
-              <li>4 publications Instagram</li>
-              <li>4 visuels personnalisés</li>
-              <li>Légendes et hashtags</li>
-              <li>Création à partir de vos photos et informations</li>
-              <li>Sans engagement de longue durée</li>
-            </ul>
-            <a class="button button-outline" href="#demande" data-package="Mini — 149 CHF / mois">Choisir Mini →</a>
-          </article>
-
-          <article class="price-card featured">
-            <span class="ribbon">Pour développer votre image</span>
-            <h3>Starter</h3>
-            <p class="price">249 CHF <small>/ mois</small></p>
-            <ul>
-              <li>8 publications et 8 visuels</li>
-              <li>Légendes et hashtags</li>
-              <li>4 stories promotionnelles</li>
-              <li>Calendrier éditorial mensuel</li>
-            </ul>
-            <a class="button" href="#demande" data-package="Starter — 249 CHF / mois">Choisir Starter →</a>
-          </article>
-
-          <article class="price-card">
-            <h3>Premium</h3>
-            <p class="price">349 CHF <small>/ mois</small></p>
-            <ul>
-              <li>12 publications : 8 visuels + 4 carrousels</li>
-              <li>4 stories personnalisées</li>
-              <li>Textes marketing adaptés</li>
-              <li>Calendrier éditorial</li>
-              <li>Contenus pour menus, événements et promotions</li>
-            </ul>
-            <a class="button button-outline" href="#demande" data-package="Premium — 349 CHF / mois">Choisir Premium →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="launch" id="offre-lancement">
-      <div class="filaments">
-        <span class="glow one"></span>
-        <span class="glow two"></span>
-      </div>
-
-      <div class="wrap">
-        <span class="eyebrow">Offre exclusive de lancement</span>
-        <h2>Votre première expérience Auralys.</h2>
-        <p>
-          Pour célébrer le lancement d'Auralys IA Studio,
-          nous réservons une offre exceptionnelle aux
-          <strong>5 premières entreprises clientes</strong>.
-        </p>
-        <div class="launch-price">99 CHF</div>
-        <p class="launch-details">
-          Pack Mini de lancement :
-          <strong>4 publications Instagram et 4 visuels personnalisés.</strong>
-          <br>
-          Une première occasion de découvrir notre univers créatif.
-        </p>
-        <a class="button" href="#demande" data-package="Offre de lancement — 99 CHF">
-          Profiter de l'offre →
-        </a>
-        <p class="limited">Réservée aux 5 premiers clients</p>
-      </div>
-    </section>
-
-    <section class="section portfolio" id="portfolio">
-      <div class="filaments">
-        <span class="glow three"></span>
-      </div>
-
-      <div class="wrap">
-        <div class="section-heading">
-          <span class="eyebrow">Nos univers créatifs</span>
-          <h2>Une création adaptée à chaque activité.</h2>
-          <p>
-            Chaque entreprise possède son propre univers.
-            Nos créations s'adaptent à votre identité,
-            à vos objectifs et à votre clientèle.
-          </p>
-        </div>
-
-        <div class="portfolio-grid">
-          <a class="portfolio-tile" href="#demande">
-            <span class="symbol">◎</span>
-            <span>Réseaux sociaux</span>
-          </a>
-          <a class="portfolio-tile" href="#demande">
-            <span class="symbol">✎</span>
-            <span>Identité visuelle</span>
-          </a>
-          <a class="portfolio-tile" href="#demande">
-            <span class="symbol">✧</span>
-            <span>Campagnes digitales</span>
-          </a>
-          <a class="portfolio-tile" href="#demande">
-            <span class="symbol">◇</span>
-            <span>Contenus sur mesure</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section method" id="methode">
-      <div class="filaments">
-        <span class="glow one"></span>
-      </div>
-
-      <div class="wrap">
-        <div class="section-heading">
-          <span class="eyebrow">Notre méthode</span>
-          <h2>Une collaboration en toute simplicité.</h2>
-          <p>
-            De votre idée à votre contenu, chaque étape est pensée
-            pour vous faire gagner du temps.
-          </p>
-        </div>
-
-        <div class="process-grid">
-          <article class="process-item">
-            <div class="process-number">01</div>
-            <h3>Vous nous présentez votre projet</h3>
-            <p>
-              Votre activité, vos envies, vos objectifs et votre univers
-              nous permettent de comprendre vos besoins.
-            </p>
-          </article>
-
-          <article class="process-item">
-            <div class="process-number">02</div>
-            <h3>Nous imaginons vos contenus</h3>
-            <p>
-              Nous préparons des propositions créatives adaptées
-              à votre identité et à votre communication.
-            </p>
-          </article>
-
-          <article class="process-item">
-            <div class="process-number">03</div>
-            <h3>Vous recevez vos créations</h3>
-            <p>
-              Vos contenus sont préparés pour vous aider à communiquer
-              avec une image cohérente et professionnelle.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="filaments">
-        <span class="glow two"></span>
-        <span class="glow three"></span>
-      </div>
-
-      <div class="wrap">
-        <div class="section-heading">
-          <span class="eyebrow">Contact</span>
-          <h2>Parlons de votre projet.</h2>
-          <p>
-            Vous souhaitez améliorer votre présence sur les réseaux sociaux
-            ou donner vie à une nouvelle idée ? Présentez-nous votre projet.
-          </p>
-        </div>
-
-        <div id="demande" class="request-form">
-          <form id="projectForm">
-            <div class="form-grid">
-
-              <div class="field">
-                <label for="clientName">Votre nom *</label>
-                <input id="clientName" name="clientName" type="text" autocomplete="name" required placeholder="Votre nom">
-              </div>
-
-              <div class="field">
-                <label for="clientEmail">Votre adresse e-mail *</label>
-                <input id="clientEmail" name="clientEmail" type="email" autocomplete="email" required placeholder="vous@exemple.ch">
-              </div>
-
-              <div class="field">
-                <label for="company">Nom de votre entreprise *</label>
-                <input id="company" name="company" type="text" required placeholder="Nom de l'entreprise">
-              </div>
-
-              <div class="field">
-                <label for="activity">Votre secteur d'activité *</label>
-                <select id="activity" name="activity" required>
-                  <option value="">Sélectionnez votre secteur</option>
-                  <option>Commerce et boutique</option>
-                  <option>Beauté et bien-être</option>
-                  <option>Restauration et hôtellerie</option>
-                  <option>Artisanat</option>
-                  <option>Services et conseil</option>
-                  <option>Indépendant / freelance</option>
-                  <option>Autre activité</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="platform">Réseau social souhaité</label>
-                <select id="platform" name="platform">
-                  <option value="">À définir ensemble</option>
-                  <option>Instagram</option>
-                  <option>Facebook</option>
-                  <option>LinkedIn</option>
-                  <option>TikTok</option>
-                  <option>Plusieurs plateformes</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="package">Formule souhaitée</label>
-                <select id="package" name="package">
-                  <option value="">Je ne sais pas encore</option>
-                  <option value="Offre de lancement — 99 CHF">Offre de lancement — 99 CHF</option>
-                  <option value="Mini — 149 CHF / mois">Mini — 149 CHF / mois</option>
-                  <option value="Starter — 249 CHF / mois">Starter — 249 CHF / mois</option>
-                  <option value="Premium — 349 CHF / mois">Premium — 349 CHF / mois</option>
-                  <option value="Projet personnalisé">Projet personnalisé</option>
-                </select>
-              </div>
-
-              <div class="field full">
-                <label for="project">Parlez-nous de votre projet *</label>
-                <textarea id="project" name="project" required placeholder="Votre activité, vos envies, les contenus dont vous avez besoin..."></textarea>
-              </div>
-
-            </div>
-
-            <p class="form-note">
-              Les informations saisies serviront à préparer votre demande.
-              La transmission automatique des commandes sera activée
-              lors de la prochaine étape de développement.
-            </p>
-
-            <button class="button" type="submit">Préparer ma demande →</button>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div class="footer-brand">AURALYS</div>
-      <div class="footer-subtitle">IA STUDIO</div>
-      <p>
-        Création digitale · Intelligence artificielle · Élégance<br>
-        © 2026 Auralys IA Studio. Tous droits réservés.<br>
-        <a href="#accueil">Retour en haut ↑</a>
+      <p class="hero-description">
+        Nous imaginons des contenus visuels et éditoriaux qui donnent
+        à votre entreprise une présence digitale élégante,
+        professionnelle et reconnaissable.
       </p>
+
+      <a href="#offres" class="button">
+        Découvrir nos offres <span>→</span>
+      </a>
     </div>
-  </footer>
 
-  <script>
-    const packageSelect = document.getElementById("package");
+    <div class="hero-logo-area">
+      <img
+        class="hero-logo"
+        src="Logo%20Auralys%20IA%20Studio%20png.png"
+        alt="Logo original Auralys IA Studio"
+      >
+    </div>
 
-    document.querySelectorAll("[data-package]").forEach(function(link) {
-      link.addEventListener("click", function() {
-        packageSelect.value = this.dataset.package;
-      });
-    });
+    <span class="hero-decoration one">✧</span>
+    <span class="hero-decoration two">✦</span>
 
-    document.getElementById("projectForm").addEventListener("submit", function(event) {
-      event.preventDefault();
+  </section>
 
-      if (!this.checkValidity()) {
-        this.reportValidity();
-        return;
-      }
 
-      document.getElementById("formStatus").textContent =
-        "Votre formulaire est rempli. La transmission de votre demande sera activée lors de la mise en place du système de commandes.";
-    });
-  </script>
+  <!-- LE STUDIO -->
+
+  <section class="section" id="studio">
+    <div class="section-inner studio-layout">
+
+      <div class="studio-copy">
+        <span class="eyebrow">L'univers Auralys</span>
+
+        <h2>Une nouvelle façon de faire rayonner votre image.</h2>
+
+        <p>
+          Auralys IA Studio accompagne les entreprises dans la création
+          de leur contenu digital. Nous associons créativité, intelligence
+          artificielle et sens du détail pour donner vie à des visuels
+          adaptés à votre univers.
+        </p>
+
+        <p>
+          Que vous soyez indépendant, commerçant, artisan, professionnel
+          du bien-être ou dirigeant d'entreprise, votre image mérite
+          une communication soignée.
+        </p>
+
+        <p class="studio-note">
+          Chaque entreprise possède son identité. Notre rôle est de la
+          faire ressortir.
+        </p>
+      </div>
+
+      <div class="studio-visual">
+        <p>
+          Votre identité.<br>
+          Votre univers.<br>
+          Votre différence.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- OFFRES -->
+
+  <section class="section" id="offres">
+    <div class="section-inner">
+
+      <div class="section-heading">
+        <span class="eyebrow">Nos prestations</span>
+        <h2>Des solutions adaptées à votre entreprise</h2>
+        <p>
+          Des formules simples pour vous aider à développer une présence
+          digitale régulière et professionnelle.
+        </p>
+      </div>
+
+      <div class="offers">
+
+        <article class="offer-card">
+          <span class="offer-label">L'essentiel</span>
+          <h3>Mini</h3>
+          <p class="price">149 CHF <small>/ mois</small></p>
+
+          <ul>
+            <li>4 publications Instagram</li>
+            <li>4 visuels personnalisés</li>
+            <li>Légendes et hashtags</li>
+            <li>Créations à partir de vos photos et informations</li>
+            <li>Sans engagement de longue durée</li>
+          </ul>
+
+          <a href="#contact" class="button" data-package="Mini">
+            Choisir Mini →
+          </a>
+        </article>
+
+
+        <article class="offer-card featured">
+          <span class="offer-label">Pour développer votre image</span>
+          <h3>Starter</h3>
+          <p class="price">249 CHF <small>/ mois</small></p>
+
+          <ul>
+            <li>8 publications Instagram</li>
+            <li>8 visuels personnalisés</li>
+            <li>Légendes et hashtags</li>
+            <li>4 stories promotionnelles</li>
+            <li>Calendrier éditorial mensuel</li>
+          </ul>
+
+          <a href="#contact" class="button" data-package="Starter">
+            Choisir Starter →
+          </a>
+        </article>
+
+
+        <article class="offer-card">
+          <span class="offer-label">L'accompagnement complet</span>
+          <h3>Premium</h3>
+          <p class="price">349 CHF <small>/ mois</small></p>
+
+          <ul>
+            <li>12 publications Instagram</li>
+            <li>8 visuels et 4 carrousels</li>
+            <li>4 stories personnalisées</li>
+            <li>Textes marketing adaptés</li>
+            <li>Calendrier éditorial</li>
+            <li>Contenus pour menus, événements et promotions</li>
+          </ul>
+
+          <a href="#contact" class="button" data-package="Premium">
+            Choisir Premium →
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- OFFRE DE LANCEMENT -->
+
+  <section class="launch">
+    <span class="eyebrow">Offre de lancement</span>
+
+    <h2>Faisons connaissance avec votre univers.</h2>
+
+    <p>
+      Pour les <strong>5 premières entreprises</strong>,
+      profitez de notre formule Mini à un tarif de lancement :
+      <strong>99 CHF</strong> pour 4 publications Instagram.
+    </p>
+
+    <a href="#contact" class="button" data-package="Offre de lancement">
+      Profiter de l'offre →
+    </a>
+  </section>
+
+
+  <!-- PORTFOLIO -->
+
+  <section class="section" id="portfolio">
+    <div class="section-inner">
+
+      <div class="section-heading">
+        <span class="eyebrow">Portfolio</span>
+        <h2>Nos univers créatifs</h2>
+        <p>
+          Des créations pensées pour mettre en valeur différents
+          métiers, activités et identités.
+        </p>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <a class="portfolio-tile" href="#contact">
+          <span>✧</span>
+          <span>Réseaux sociaux</span>
+        </a>
+
+        <a class="portfolio-tile" href="#contact">
+          <span>◇</span>
+          <span>Identité visuelle</span>
+        </a>
+
+        <a class="portfolio-tile" href="#contact">
+          <span>✦</span>
+          <span>Campagnes digitales</span>
+        </a>
+
+        <a class="portfolio-tile" href="#contact">
+          <span>❋</span>
+          <span>Contenus sur mesure</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MÉTHODE -->
+
+  <section class="section" id="methode">
+    <div class="section-inner">
+
+      <div class="section-heading">
+        <span class="eyebrow">Notre méthode</span>
+        <h2>Simple, fluide et personnalisé</h2>
+        <p>
+          Nous souhaitons rendre la création de contenu accessible,
+          sans compliquer votre quotidien.
+        </p>
+      </div>
+
+      <div class="steps">
+
+        <article class="step">
+          <div class="step-number">01</div>
+          <h3>Vous nous présentez votre projet</h3>
+          <p>
+            Votre activité, vos envies, vos couleurs et les informations
+            nécessaires pour comprendre votre univers.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">02</div>
+          <h3>Nous créons vos contenus</h3>
+          <p>
+            Nous imaginons des visuels et des textes adaptés
+            à votre identité et à vos objectifs.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">03</div>
+          <h3>Vous recevez vos créations</h3>
+          <p>
+            Vos contenus sont préparés pour vous aider à communiquer
+            avec cohérence et régularité.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+
+      <div class="section-heading">
+        <span class="eyebrow">Contact</span>
+        <h2>Parlons de votre projet</h2>
+        <p>
+          Présentez-nous votre entreprise et vos besoins.
+          Nous pourrons ainsi mieux comprendre votre univers.
+        </p>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+
+        <div class="form-field">
+          <label for="name">Votre nom</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Votre adresse e-mail</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-field">
+          <label for="company">Nom de votre entreprise</label>
+          <input type="text" id="company" name="company">
+        </div>
+
+        <div class="form-field">
+          <label for="activity">Votre domaine d'activité</label>
+          <input type="text" id="activity" name="activity">
+        </div>
+
+        <div class="form-field full">
+          <label for="package">La formule qui vous intéresse</label>
+          <select id="package" name="package">
+            <option value="">Choisissez une formule</option>
+            <option value="Mini">Mini — 149 CHF / mois</option>
+            <option value="Starter">Starter — 249 CHF / mois</option>
+            <option value="Premium">Premium — 349 CHF / mois</option>
+            <option value="Offre de lancement">Offre de lancement — 99 CHF</option>
+            <option value="À définir">Je souhaite être conseillé</option>
+          </select>
+        </div>
+
+        <div class="form-field full">
+          <label for="message">Parlez-nous de votre projet</label>
+          <textarea id="message" name="message"
+            placeholder="Votre activité, vos envies, vos besoins..."></textarea>
+        </div>
+
+        <button type="submit" class="button">
+          Préparer ma demande →
+        </button>
+
+        <p class="form-note">
+          Le formulaire est actuellement en préparation.
+          Son envoi sera connecté à notre système de commandes lors
+          de la prochaine étape.
+        </p>
+
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+
+<footer>
+  <span class="footer-brand">AURALYS IA STUDIO</span>
+  <span>Création digitale · Intelligence artificielle · Élégance</span>
+  <span>© 2026 Auralys IA Studio</span>
+</footer>
+
+
+<script>
+/* PRÉREMPLISSAGE DES FORMULES */
+
+const packageSelect = document.getElementById("package");
+
+document.querySelectorAll("[data-package]").forEach(button => {
+  button.addEventListener("click", () => {
+    packageSelect.value = button.dataset.package;
+  });
+});
+
+
+/* FORMULAIRE EN ATTENTE DE CONNEXION */
+
+document.getElementById("contactForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  alert(
+    "Merci pour votre demande ! Le formulaire sera connecté à notre système de commandes lors de la prochaine étape."
+  );
+});
+</script>
 
 </body>
 </html>
