@@ -1124,8 +1124,7 @@ footer {
         </p>
       </div>
 
-      <form class="contact-form" id="contactForm">
-
+    <form class="contact-form" id="contactForm" action="https://formspree.io/f/xgaywaaa" method="POST">
         <div class="form-field">
           <label for="name">Votre nom</label>
           <input type="text" id="name" name="name" required>
@@ -1169,12 +1168,10 @@ footer {
         </button>
 
         <p class="form-note">
-          Le formulaire est actuellement en préparation.
-          Son envoi sera connecté à notre système de commandes lors
-          de la prochaine étape.
-        </p>
-
-      </form>
+          <p class="form-note" id="formStatus" role="status" aria-live="polite">
+  Votre demande sera étudiée avec attention.
+  Nous vous contacterons prochainement par e-mail.
+</p>      </form>
 
     </div>
   </section>
@@ -1189,6 +1186,7 @@ footer {
 </footer>
 
 
+
 <script>
 /* PRÉREMPLISSAGE DES FORMULES */
 
@@ -1200,15 +1198,47 @@ document.querySelectorAll("[data-package]").forEach(button => {
   });
 });
 
+/* ENVOI DES DEMANDES CLIENTS */
 
-/* FORMULAIRE EN ATTENTE DE CONNEXION */
+const form = document.getElementById("contactForm");
+const status = document.getElementById("formStatus");
+const submitButton = form.querySelector('button[type="submit"]');
 
-document.getElementById("contactForm").addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
 
-  alert(
-    "Merci pour votre demande ! Le formulaire sera connecté à notre système de commandes lors de la prochaine étape."
-  );
+  if (submitButton.disabled) return;
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Envoi en cours...";
+  status.textContent = "Transmission de votre demande...";
+
+  try {
+    const response = await fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Erreur d'envoi");
+    }
+
+    status.textContent =
+      "Merci pour votre confiance ! Votre demande a bien été reçue. Nous vous contacterons prochainement.";
+
+    form.reset();
+
+  } catch (error) {
+    status.textContent =
+      "Votre demande n'a pas pu être envoyée. Veuillez réessayer dans quelques instants.";
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Préparer ma demande →";
+  }
 });
 </script>
 
