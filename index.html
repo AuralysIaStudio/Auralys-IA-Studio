@@ -1035,29 +1035,77 @@ footer {
         </p>
       </div>
 
-      <div class="portfolio-grid">
+    <div class="portfolio-grid">
 
-        <a class="portfolio-tile" href="#contact">
-          <span>✧</span>
-          <span>Réseaux sociaux</span>
-        </a>
+  <button type="button" class="portfolio-tile reveal-tile" aria-pressed="false">
+    <span>✧</span>
+    <span>Réseaux sociaux</span>
+    <img src="reseaux-sociaux.png" alt="Exemple de création pour Instagram">
+  </button>
 
-        <a class="portfolio-tile" href="#contact">
-          <span>◇</span>
-          <span>Identité visuelle</span>
-        </a>
+  <button type="button" class="portfolio-tile reveal-tile" aria-pressed="false">
+    <span>◇</span>
+    <span>Identité visuelle</span>
+    <img src="identite-visuelle.png" alt="Exemple d'univers visuel">
+  </button>
 
-        <a class="portfolio-tile" href="#contact">
-          <span>✦</span>
-          <span>Campagnes digitales</span>
-        </a>
+  <button type="button" class="portfolio-tile reveal-tile" aria-pressed="false">
+    <span>✦</span>
+    <span>Campagnes digitales</span>
+    <img src="campagnes-digitales.png" alt="Exemple de visuel promotionnel">
+  </button>
 
-        <a class="portfolio-tile" href="#contact">
-          <span>❋</span>
-          <span>Contenus sur mesure</span>
-        </a>
+  <button type="button" class="portfolio-tile reveal-tile" aria-pressed="false">
+    <span>✽</span>
+    <span>Contenus sur mesure</span>
+    <img src="contenus-sur-mesure.png" alt="Exemples de contenus personnalisés">
+  </button>
 
-      </div>
+</div>
+
+<style>
+  .portfolio-grid .reveal-tile {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    width: 100%;
+  }
+
+  .reveal-tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .reveal-tile[aria-pressed="true"] img {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-tile img {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.reveal-tile').forEach(function(tile) {
+    tile.addEventListener('click', function() {
+      const revealed = tile.getAttribute('aria-pressed') === 'true';
+      tile.setAttribute('aria-pressed', String(!revealed));
+    });
+  });
+</script>
     </div>
   </section>
 
